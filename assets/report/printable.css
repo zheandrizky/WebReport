@@ -1,0 +1,99 @@
+@page { margin: 0cm 0cm; }
+
+body {
+  margin-top: 4cm;
+  margin-left: 1cm;
+  margin-right: 1cm;
+  margin-bottom: 2cm;
+}
+
+header, footer{
+  position: fixed;
+  left: 1cm;
+  right: 1cm;
+}
+header {
+  top: 1cm;
+  height: 3cm;
+}
+footer {
+  bottom: 1cm;
+  height: 1cm;
+}
+
+section { page-break-after: always; }
+section:last-child { page-break-after: avoid; }
+
+* { box-sizing: border-box; }
+
+div { display: block; }
+
+.row {
+  margin-left: -15px;
+  margin-right: -15px;
+}
+
+.row::after {
+  clear: both;
+  content: "";
+  display: table;
+}
+
+[class*="col-"] {
+  float: left;
+  padding-left: 15px;
+  padding-right: 15px;
+  position: relative;
+}
+
+.col-1 { width: 8.33%; }
+.col-2 { width: 16.66%; }
+.col-3 { width: 25%; }
+.col-4 { width: 33.33%; }
+.col-5 { width: 41.66%; }
+.col-6 { width: 50%; }
+.col-7 { width: 58.33%; }
+.col-8 { width: 66.66%; }
+.col-9 { width: 75%; }
+.col-10 { width: 83.33%; }
+.col-11 { width: 91.66%; }
+.col-12 { width: 100%; }
+
+.wrapper {
+  overflow-x: hidden;
+  overflow-y: hidden;
+  position: relative;
+}
+
+.invoice {
+  margin: 0px 25px;
+  padding: 0px 20px;
+  position: relative;
+}
+
+table  {
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  page-break-before: auto;
+  width: 100%;
+}
+
+img {
+  height: auto;
+  position: relative;
+}
+
+.align-center { text-align: center; }
+.align-left { text-align: left; }
+.align-right { text-align: right; }
+.align-bottom { vertical-align: bottom; }
+.align-middle { vertical-align: middle; }
+.align-sub { vertical-align: sub; }
+.align-super { vertical-align: super; }
+.align-top { vertical-align: top; }
+.float-left { float: left; }
+.float-right { float: right; }
+.font-bold { font-weight: bold; }
+.font-italic { font-style: italic; }
+.text-through { text-decoration: line-through; }
+.text-underline { text-decoration: underline; }

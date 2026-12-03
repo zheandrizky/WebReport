@@ -1,0 +1,52 @@
+}
+.slider{
+	max-width: 1150px;
+	display: flex;
+}
+.slider .card{
+	background: #fff;
+	flex:1;
+	margin:0 10px;
+}
+.slider .card .img{
+	height: 200px;
+	width: 100%;
+}
+.slider .card .img img{
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+}
+.slider .card .content{
+	padding: 10px 20px;
+}
+.card .content .sub-title{
+	font-size: 20px;
+	font-weight: 600;
+	color: #e74c3c;
+	line-height: 20px;
+}
+.card .content p{
+	text-align: justify
+	margin: 10px 0;
+}
+.card .content .btn{
+	text-align: left;
+	margin: 10px 0;
+}
+.card .content .btn a{
+	background: #e74c3c;
+	color: #fff;
+	border: none;
+	outline: none;
+	font-size: 17px;
+	padding: 5px 8px;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: 0.2s;
+	float: left;
+	display: block;
+}
+.card .content .btn a:hover{
+	transform: scale(0.9);
+}

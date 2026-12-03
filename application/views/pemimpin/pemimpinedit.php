@@ -1,0 +1,41 @@
+<section class="content container-fluid">
+	<div class="box">
+		<div class="box-header with-border">
+			<h3 class="box-title">Edit Pimpinan</h3>
+			<div class="box-tools pull-right">
+				<button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
+					<i class="fa fa-minus"></i></button>
+			</div>
+		</div>
+		<div class="box-body">
+			<?php if (validation_errors()) : ?>
+				<div class="alert alert-danger" role="alert"><?php echo validation_errors('<p>', '</p>'); ?></div>
+			<?php endif; ?>
+			<?php if ($message = $this->session->flashdata('message')) : ?>
+				<div class="alert alert-success" role="alert"><?php echo $message['message']; ?></div>
+			<?php endif; ?>
+			<div class="row">
+				<form action="" method="post" enctype="multipart/form-data">
+					<?php echo form_hidden('id', $pemimpin->id); ?>
+					<div class="col-md-6 form-group">
+						<label for="sekolah">Nama Pimpinan</label>
+						<input type="text" name="nama_pimpinan" placeholder="Nama Pimpinan" value="<?php echo $pemimpin->nama_pimpinan; ?>" class="form-control">
+					</div>
+					<div class="col-md-6 form-group">
+						<label for="sekolah">Nama Perusahaan</label>
+						<input type="text" name="nama_cv" placeholder="Nama Perusahaan" value="<?php echo $pemimpin->nama_cv; ?>" class="form-control">
+					</div>
+					<div class="col-md-12 form-group">
+						<label for="file">Logo</label>
+						<input id="uploadImage" type="file" name="file" placeholder="Logo" class="form-control" onchange="PreviewImage();">
+					</div>
+
+					<div align="center">
+						<input type="submit" style="margin-top: 20px; margin-bottom: 20px;" name="update" class="btn btn-primary" value="Simpan">
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+</section>
