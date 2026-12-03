@@ -90,7 +90,7 @@ class M_grafik extends CI_Model
         $this->db->select('a.id_periode, b.tahun');
         $this->db->join('tb_periode b', 'a.id_periode = b.id', 'right', false);
         $this->db->from('users a');
-        $this->db->group_by('a.id_periode');
+        $this->db->group_by('a.id_periode, b.tahun');
         $this->db->order_by('a.id_periode', 'DESC');
         return $this->db->get();
     }
@@ -129,7 +129,7 @@ class M_grafik extends CI_Model
         $this->db->select('a.id_periode, b.tahun');
         $this->db->join('tb_periode b', 'a.id_periode = b.id');
         $this->db->from('users a');
-        $this->db->group_by('a.id_periode');
+        $this->db->group_by('a.id_periode, b.tahun');
         $this->db->order_by('a.id_periode', 'ASC');
         return $this->db->get();
     }

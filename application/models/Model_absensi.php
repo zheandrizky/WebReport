@@ -13,24 +13,25 @@ class Model_absensi extends CI_Model
 
     public function join_tb()
     {
-        $this->db->select('a.nis, a.level, a.nama_lengkap, c.nama_sekolah, e.detail, a.id_periode, g.tahun');
+        $this->db->select('ANY_VALUE(a.nis) AS nis, ANY_VALUE(a.level) AS level, ANY_VALUE(a.nama_lengkap) AS nama_lengkap, ANY_VALUE(c.nama_sekolah) AS nama_sekolah, ANY_VALUE(e.detail) AS detail, a.id_periode, g.tahun', false);
         $this->db->join('tb_sekolah c', 'a.id_sekolah = c.id', 'left', false);
         $this->db->join('jurusan e', 'a.id_jurusan = e.id', 'left', false);
         $this->db->join('tb_absensi f', 'f.id_siswa = a.id', 'left', false);
         $this->db->join('tb_periode g', 'g.id = a.id_periode', 'left', false);
         $this->db->from('users a');
-        $this->db->group_by('a.id_periode');
+        $this->db->where('a.level', 'siswa');
+        $this->db->group_by('a.id_periode, g.tahun');
         $query = $this->db->get();
         return $query->result();
     }
 
     public function join_nama($id)
     {
-        $this->db->select('*');
+        $this->db->select('a.*');
         $this->db->from('users a');
         $this->db->join('tb_absensi b', 'b.id_siswa = a.id', 'left', false);
         $this->db->where('b.id_siswa', $id);
-        $this->db->group_by('id_siswa');
+        $this->db->group_by('a.id');
         return $this->db->get()->result();
     }
 
@@ -69,12 +70,10 @@ class Model_absensi extends CI_Model
 
     public function get_excell($id)
     {
-        $this->db->select('a.id_siswa, a.status, a.keterangan, a.tgl, c.nama_sekolah');
+        $this->db->select('a.id_siswa');
         $this->db->from('tb_absensi a');
-        $this->db->join('users b', 'b.id = a.id_siswa', 'left', false);
-        $this->db->join('tb_sekolah c', 'c.id = a.id_sekolah', 'left', false);
         $this->db->where('id_siswa', $id);
-        $this->db->group_by('id_siswa');
+        $this->db->group_by('a.id_siswa');
         return $this->db->get()->result();
     }
 

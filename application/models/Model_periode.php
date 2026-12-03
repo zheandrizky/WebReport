@@ -14,11 +14,10 @@ class Model_periode extends CI_Model
     //Ambil data sekolah berdasarkan tb_sekolah.id = tb_kegiatan.id_sekolah
     public function join_periode()
     {
-        $this->db->select('a.tahun, a.kode, a.active, b.id_sekolah, b.id_periode, a.id');
+        $this->db->select('a.id AS id_periode, a.tahun, a.kode, a.active');
         $this->db->from('tb_periode a');
-        $this->db->join('tb_kegiatan b', 'a.id = b.id_periode', 'left', false);
-        $this->db->group_by('tahun, kode, id_periode');
-        $query = $this->db->get($this->table);
+        $this->db->order_by('a.id', 'ASC');
+        $query = $this->db->get();
         return $query->result();
     }
 
