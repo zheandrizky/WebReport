@@ -174,10 +174,10 @@
 						<!-- Menu Footer-->
 						<li class="user-footer">
 							<div class="pull-left">
-								<a href="<?php echo base_url('profile/changepassword'); ?>" class="btn btn-info btn-flat"><font color="black">Settings</font></a>
+								<a href="<?php echo base_url('profile/changepassword'); ?>" class="btn btn-info btn-flat"><font color="white">Settings</font></a>
 							</div>
 							<div class="pull-right">
-								<a href="<?php echo base_url('auth/logout'); ?>" class="btn btn-danger btn-flat"><font color="black">Sign out</font></a>
+								<a href="<?php echo base_url('auth/logout'); ?>" class="btn btn-danger btn-flat"><font color="white">Sign out</font></a>
 							</div>
 						</li>
 					</ul>
